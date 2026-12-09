@@ -11,7 +11,7 @@ export function MobileBar() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const form = document.getElementById("oferta");
+    const form = document.getElementById("contact");
     let atForm = false;
     const io = form
       ? new IntersectionObserver(([e]) => {
@@ -34,16 +34,16 @@ export function MobileBar() {
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 grid grid-cols-[auto_1fr] border-t border-asphalt bg-asphalt pb-[env(safe-area-inset-bottom)] transition-transform duration-500 ease-slide lg:hidden",
+        "fixed inset-x-0 bottom-0 z-40 grid grid-cols-[auto_1fr] border-t border-line bg-asphalt pb-[env(safe-area-inset-bottom)] transition-transform duration-500 ease-slide lg:hidden",
         show ? "translate-y-0" : "translate-y-full",
       )}
       inert={!show}
     >
-      <a href={site.phone.href} className="flex min-h-14 items-center gap-2 px-5 font-bold uppercase text-paper">
+      <a href={site.phone.href} className="flex min-h-14 items-center gap-2 px-5 font-semibold uppercase text-paper">
         <Phone className="size-5 text-signal" /> Sună
       </a>
-      <Link href="/#oferta" className="flex min-h-14 items-center justify-between bg-signal px-5 font-bold uppercase text-asphalt">
-        Cere ofertă <Arrow />
+      <Link href="/#contact" className="flex min-h-14 items-center justify-between bg-signal px-5 font-semibold uppercase text-asphalt">
+        Solicită ofertă <Arrow />
       </Link>
     </div>
   );

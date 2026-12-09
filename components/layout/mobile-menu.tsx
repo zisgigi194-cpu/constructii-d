@@ -59,14 +59,13 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       aria-modal="true"
       aria-label="Meniu"
       inert={!open}
-      className="theme-dark fixed inset-0 z-[60] flex flex-col [clip-path:inset(0_0_100%_0)] lg:hidden"
+      className="fixed inset-0 z-[60] bg-asphalt text-paper flex flex-col [clip-path:inset(0_0_100%_0)] lg:hidden"
     >
-      <div className="hazard-thin" />
       <div className="container-x flex h-[var(--header-h)] shrink-0 items-center justify-between">
         <Link href="/" onClick={onClose} className="flex min-h-11 items-center" aria-label={`${site.name}, acasă`}>
           <Logo />
         </Link>
-        <button ref={closeRef} type="button" onClick={onClose} className="flex min-h-11 items-center gap-2 text-sm font-bold uppercase">
+        <button ref={closeRef} type="button" onClick={onClose} className="flex min-h-11 items-center gap-2 text-sm font-semibold uppercase">
           Închide <Close className="size-5 text-signal" />
         </button>
       </div>
@@ -77,7 +76,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             <li key={item.href} data-menu-item className="border-b border-line">
               <Link href={item.href} onClick={onClose} className="flex items-baseline gap-4 py-4">
                 <span className="type-label w-6 text-signal">{pad2(i + 1)}</span>
-                <span className="text-[clamp(2.25rem,11vw,3.5rem)] leading-[0.9] font-extrabold uppercase [font-variation-settings:'wdth'_68]">
+                <span className="text-[clamp(2.25rem,11vw,3.5rem)] leading-[0.95] font-bold uppercase tracking-[-0.02em]">
                   {item.label}
                 </span>
               </Link>
@@ -93,8 +92,8 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           </a>
         </div>
         <div data-menu-item onClick={onClose}>
-          <Btn href="/#oferta" className="w-full">
-            Cere o ofertă gratuită
+          <Btn href="/#contact" className="w-full">
+            Solicită o ofertă
           </Btn>
         </div>
       </div>

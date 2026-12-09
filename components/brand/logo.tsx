@@ -2,8 +2,8 @@ import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 /**
- * Placeholder mark: a trilithon on a slab. Two columns, one beam, one foundation.
- * The foundation is the only signal-coloured part: everything stands on it.
+ * Mark: two columns, one beam, one foundation.
+ * The foundation is the only yellow part: everything stands on it.
  */
 export function Mark({ className = "size-8" }: { className?: string }) {
   return (
@@ -20,7 +20,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <Mark className="size-7 lg:size-8" />
-      <span className="text-[1.375rem] leading-none font-extrabold uppercase tracking-[0.01em] [font-variation-settings:'wdth'_70] lg:text-[1.625rem]">
+      <span className="text-[1.25rem] leading-none font-bold uppercase tracking-[0.04em] lg:text-[1.5rem]">
         {site.name}
       </span>
     </span>

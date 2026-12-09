@@ -7,14 +7,13 @@ import { cn } from "@/lib/utils";
 type Props = Omit<HTMLAttributes<HTMLElement>, "className"> & {
   /** what the final photo should show; doubles as the brief for AI generation and as fallback alt text */
   shot: string;
-  /** photo under /public, e.g. "/images/hero/hero-site.jpg". Missing file → the hatch stays. */
+  /** photo under /public, e.g. "/images/hero/hero-site.jpg". Missing file → the flat ground stays. */
   src?: string;
   alt?: string;
   sizes?: string;
   priority?: boolean;
   ratio?: string; // CSS aspect-ratio, e.g. "4 / 5"
   code?: string; // drawing reference, e.g. "IMG-A01"
-  dark?: boolean;
   shutter?: boolean | "load";
   parallax?: boolean;
   className?: string;
@@ -22,9 +21,9 @@ type Props = Omit<HTMLAttributes<HTMLElement>, "className"> & {
 };
 
 /**
- * Image frame drawn as a cut section on a plan: hatch, crop corners, a mono caption stating the shot.
- * With `src`, the photo sits on top of the hatch; the caption disappears once the photo has loaded.
- * If the file is missing, the hatch and caption stay, so the page never shows a broken image.
+ * Image frame on a flat dark ground, with a mono caption stating the shot until the photo loads.
+ * With `src`, the photo sits on top of the ground; the caption disappears once the photo has loaded.
+ * If the file is missing, the ground and caption stay, so the page never shows a broken image.
  * The wrapper and data-* hooks are what the shutter + parallax motion uses.
  */
 export function Placeholder({
@@ -35,7 +34,6 @@ export function Placeholder({
   priority,
   ratio = "4 / 3",
   code = "IMG",
-  dark,
   shutter = true,
   parallax,
   className,
@@ -55,14 +53,14 @@ export function Placeholder({
 
   return (
     <figure
-      className={cn("corners relative overflow-hidden", dark && "theme-dark", className)}
+      className={cn("relative overflow-hidden bg-asphalt-2", className)}
       style={{ aspectRatio: ratio }}
       {...(shutter ? { "data-shutter": shutter === "load" ? "load" : "" } : {})}
       {...(parallax ? { "data-parallax": "" } : {})}
       {...rest}
     >
       <div data-parallax-inner className="absolute -inset-[10%]">
-        <div data-shutter-inner className={cn("absolute inset-0", dark ? "hatch-dark" : "hatch")}>
+        <div data-shutter-inner className="absolute inset-0 bg-asphalt-2">
           {showPhoto && (
             <Image
               ref={img}
@@ -90,7 +88,7 @@ export function Placeholder({
       {shutter && (
         <div aria-hidden="true" className="absolute inset-0 z-[3] grid grid-rows-5">
           {Array.from({ length: 5 }, (_, i) => (
-            <span key={i} data-slat className="hidden origin-top bg-[var(--mark)] [.js-motion_&]:block" />
+            <span key={i} data-slat className="hidden origin-top bg-asphalt [.js-motion_&]:block" />
           ))}
         </div>
       )}

@@ -38,15 +38,15 @@ export function Header() {
     <>
       <header
         className={cn(
-          "theme-dark fixed inset-x-0 top-0 z-50 !bg-transparent transition-transform duration-500 ease-slide",
+          "fixed inset-x-0 top-0 z-50 !bg-transparent transition-transform duration-500 ease-slide",
           hidden && !open ? "-translate-y-full" : "translate-y-0",
         )}
       >
         <div
           aria-hidden="true"
           className={cn(
-            "absolute inset-0 -z-10 border-b border-line bg-asphalt transition-opacity duration-500",
-            solid ? "opacity-100" : "opacity-0",
+            "absolute inset-0 -z-10 bg-asphalt transition-[border-color] duration-500 border-b",
+            solid ? "border-line" : "border-transparent",
           )}
         />
         <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
@@ -60,9 +60,9 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group flex items-baseline gap-1.5 px-3 py-2 text-[0.9375rem] font-semibold text-paper/85 transition-colors hover:text-signal"
+                    className="group flex items-baseline gap-1.5 px-3 py-2 text-[0.9375rem] font-medium text-paper/80 transition-colors hover:text-paper"
                   >
-                    <span className="type-label text-[0.625rem] text-steel-light group-hover:text-signal">{pad2(i + 1)}</span>
+                    <span className="type-label text-[0.625rem] text-steel group-hover:text-signal">{pad2(i + 1)}</span>
                     {item.label}
                   </Link>
                 </li>
@@ -76,8 +76,8 @@ export function Header() {
               <span className="tabular">{site.phone.label}</span>
             </a>
             <span className="hidden lg:block">
-              <Btn href="/#oferta" size="sm">
-                Cere ofertă
+              <Btn href="/#contact" size="sm">
+                Solicită ofertă
               </Btn>
             </span>
             <button
@@ -85,12 +85,12 @@ export function Header() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="meniu-mobil"
-              className="flex min-h-11 items-center gap-3 px-1 text-sm font-bold uppercase text-paper lg:hidden"
+              className="flex min-h-11 items-center gap-3 px-1 text-sm font-semibold uppercase text-paper lg:hidden"
             >
               Meniu
               <span aria-hidden="true" className="flex w-6 flex-col gap-[5px]">
-                <span className="h-[2.5px] w-full bg-current" />
-                <span className="h-[2.5px] w-2/3 self-end bg-signal" />
+                <span className="h-[1.5px] w-full bg-current" />
+                <span className="h-[1.5px] w-2/3 self-end bg-signal" />
               </span>
             </button>
           </div>

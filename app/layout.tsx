@@ -7,7 +7,7 @@ import { MobileBar } from "@/components/layout/mobile-bar";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { site } from "@/content/site";
 
-/* Archivo: one variable family, width axis 62–125. Condensed + heavy shouts, normal width reads. */
+/* Archivo: one variable family with a width axis; headings sit slightly narrow, body at normal width. */
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin", "latin-ext"],
@@ -15,7 +15,7 @@ const archivo = Archivo({
   display: "swap",
 });
 
-/* IBM Plex Mono: the drawing hand. Measurements, codes, labels. */
+/* IBM Plex Mono: small index labels and figures. */
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin", "latin-ext"],
@@ -29,20 +29,20 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description:
-    "Construcții complete, de la fundație la finisaje: structură, acoperișuri, instalații, gresie, faianță, parchet, zugrăveli. Pentru persoane fizice și companii. Lucrări mari și mici.",
+    "Antreprenor general pentru proiecte rezidențiale, comerciale și industriale: construcții și structuri, fațade, instalații, amenajări interioare, montaj și echipare finală.",
   formatDetection: { telephone: false },
   metadataBase: new URL(site.url),
   openGraph: {
     type: "website",
     locale: "ro_RO",
     siteName: site.name,
-    images: [{ url: "/images/og/og-default.jpg", width: 1200, height: 630, alt: "Șantier de construcții" }],
+    images: [{ url: "/images/og/og-default.jpg", width: 1200, height: 630, alt: "Structură de beton armat în execuție" }],
   },
   twitter: { card: "summary_large_image", images: ["/images/og/og-default.jpg"] },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121211",
+  themeColor: "#0b0b0a",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: motionBoot }} />
       </head>
       <body>
-        <a href="#continut" className="fixed top-2 left-2 z-[100] -translate-y-24 bg-signal px-4 py-3 font-bold text-asphalt focus:translate-y-0">
+        <a href="#continut" className="fixed top-2 left-2 z-[100] -translate-y-24 bg-signal px-4 py-3 font-semibold text-asphalt focus:translate-y-0">
           Sari la conținut
         </a>
         <Header />

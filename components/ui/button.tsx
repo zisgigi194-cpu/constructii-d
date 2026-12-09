@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Arrow } from "./icons";
 import { cn } from "@/lib/utils";
 
-type Variant = "signal" | "dark" | "ghost";
+type Variant = "signal" | "ghost";
 type Props = {
   href: string;
   children: ReactNode;
@@ -14,9 +14,9 @@ type Props = {
   external?: boolean;
 };
 
-const variantClass: Record<Variant, string> = { signal: "", dark: "btn-dark", ghost: "btn-ghost" };
+const variantClass: Record<Variant, string> = { signal: "", ghost: "btn-ghost" };
 
-/** Square button with an arrow "handle" block. Hover: fill rises from the bottom, arrow passes through. */
+/** Square button with an arrow block. Hover: fill slides in from the left, arrow nudges forward. */
 export function Btn({ href, children, variant = "signal", size = "md", icon, className, external }: Props) {
   const cls = cn("btn", variantClass[variant], size === "sm" && "btn-sm", className);
   const inner = (
