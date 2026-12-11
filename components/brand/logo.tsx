@@ -1,28 +1,31 @@
-import { site } from "@/content/site";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-/**
- * Mark: two columns, one beam, one foundation.
- * The foundation is the only yellow part: everything stands on it.
- */
-export function Mark({ className = "size-8" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
-      <rect x="0" y="2" width="32" height="6" fill="currentColor" />
-      <rect x="4" y="8" width="7" height="17" fill="currentColor" />
-      <rect x="21" y="8" width="7" height="17" fill="currentColor" />
-      <rect x="0" y="26" width="32" height="6" fill="var(--signal)" />
-    </svg>
-  );
-}
+type Size = "bar" | "footer";
 
-export function Logo({ className }: { className?: string }) {
+/**
+ * Cut-out wordmark is ~10:1. Width is set directly: a global img rule
+ * forces max-width 100%, so a max-width utility would not cap it.
+ * Narrower in the bar once the nav and the offer button share the row.
+ */
+const frame: Record<Size, string> = {
+  bar: "h-auto w-[min(52vw,13rem)] object-contain object-left lg:w-48 xl:w-52 2xl:w-80",
+  footer: "h-auto w-[min(100%,16rem)] object-contain object-left sm:w-[min(100%,20rem)]",
+};
+
+/**
+ * Client wordmark: black type, yellow roof. The file already includes the name.
+ * alt is empty because the parent link names the destination.
+ */
+export function Logo({ size = "bar", className }: { size?: Size; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <Mark className="size-7 lg:size-8" />
-      <span className="text-[1.25rem] leading-none font-bold uppercase tracking-[0.04em] lg:text-[1.5rem]">
-        {site.name}
-      </span>
-    </span>
+    <Image
+      src="/MAGNICONST_logo/MAGNICONST_decupat.svg"
+      alt=""
+      width={1491}
+      height={147}
+      unoptimized
+      className={cn(frame[size], className)}
+    />
   );
 }

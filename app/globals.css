@@ -133,6 +133,15 @@ button {
   letter-spacing: -0.025em;
   text-transform: uppercase;
 }
+/* Three locked hero lines: large, but short enough to sit with the paragraph, buttons, and facts. */
+@utility type-hero {
+  font-weight: 800;
+  font-variation-settings: "wdth" 85;
+  font-size: clamp(1.9rem, 0.85rem + 4.8vw, 4.15rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
 @utility type-h2 {
   font-weight: 700;
   font-variation-settings: "wdth" 90;
@@ -253,6 +262,21 @@ button {
 }
 .btn-sm .btn-arrow {
   width: 2.75rem;
+}
+/* Full-width bar: label and arrow sit together in the center, no split cell. */
+.btn-band {
+  width: 100%;
+  justify-content: center;
+  gap: 0.7rem;
+  padding-inline: 1.25rem;
+}
+.btn-band .btn-label {
+  flex: none;
+  padding-inline: 0;
+}
+.btn-band .btn-arrow {
+  width: auto;
+  border-left: 0;
 }
 
 /* underlined text link */

@@ -10,8 +10,9 @@ import { cn, pad2 } from "@/lib/utils";
 import { MobileMenu } from "./mobile-menu";
 
 /**
- * Fixed bar. Transparent over the hero, solid asphalt once scrolled.
- * Hides on scroll down, returns on scroll up. Mobile: "Meniu" opens a full-screen sheet.
+ * Fixed paper bar, so the black wordmark reads over the dark hero.
+ * Scroll adds a hairline. Hides on scroll down, returns on scroll up.
+ * Mobile: "Meniu" opens a full-screen sheet.
  */
 export function Header() {
   const [solid, setSolid] = useState(false);
@@ -45,12 +46,12 @@ export function Header() {
         <div
           aria-hidden="true"
           className={cn(
-            "absolute inset-0 -z-10 bg-asphalt transition-[border-color] duration-500 border-b",
-            solid ? "border-line" : "border-transparent",
+            "absolute inset-0 -z-10 border-b bg-paper transition-[border-color] duration-500",
+            solid ? "border-asphalt/15" : "border-transparent",
           )}
         />
         <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Link href="/" aria-label={`${site.name}, acasă`} className="flex min-h-11 items-center text-paper">
+          <Link href="/" aria-label={`${site.name}, acasă`} className="flex min-h-11 shrink-0 items-center">
             <Logo />
           </Link>
 
@@ -60,9 +61,9 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group flex items-baseline gap-1.5 px-3 py-2 text-[0.9375rem] font-medium text-paper/80 transition-colors hover:text-paper"
+                    className="group flex items-baseline gap-1.5 px-3 py-2 text-[0.9375rem] font-medium text-asphalt/75 transition-colors hover:text-asphalt"
                   >
-                    <span className="type-label text-[0.625rem] text-steel group-hover:text-signal">{pad2(i + 1)}</span>
+                    <span className="type-label text-[0.625rem] text-steel group-hover:text-asphalt">{pad2(i + 1)}</span>
                     {item.label}
                   </Link>
                 </li>
@@ -71,8 +72,8 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a href={site.phone.href} className="hidden items-center gap-2 text-sm font-semibold text-paper xl:flex">
-              <Phone className="size-4 text-signal" />
+            <a href={site.phone.href} className="hidden items-center gap-2 text-sm font-semibold text-asphalt xl:flex">
+              <Phone className="size-4" />
               <span className="tabular">{site.phone.label}</span>
             </a>
             <span className="hidden lg:block">
@@ -85,7 +86,7 @@ export function Header() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="meniu-mobil"
-              className="flex min-h-11 items-center gap-3 px-1 text-sm font-semibold uppercase text-paper lg:hidden"
+              className="flex min-h-11 shrink-0 items-center gap-3 px-1 text-sm font-semibold uppercase text-asphalt lg:hidden"
             >
               Meniu
               <span aria-hidden="true" className="flex w-6 flex-col gap-[5px]">

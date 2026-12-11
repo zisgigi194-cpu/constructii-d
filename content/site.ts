@@ -14,6 +14,18 @@ export const site = {
   founded: 2009,
 } as const;
 
+/** Hero stack. The lead is the line the client is most likely to rewrite. */
+export const hero = {
+  lines: ["Construcții", "la standarde", "înalte"],
+  lead: "Companie specializată în construcții civile și industriale, renovări, amenajări interioare și exterioare. Oferim soluții complete de execuție, de la structură până la finisaje, pentru proiecte rezidențiale și comerciale.",
+  facts: [
+    ["Domeniu", "Antreprenoriat general"],
+    ["Proiecte", "Rezidențiale, comerciale și industriale"],
+    ["Execuție", "De la structură la finisaje"],
+    ["Servicii", "Construcții și renovări complete"],
+  ],
+} as const;
+
 export const nav = [
   { href: "/#companie", label: "Companie" },
   { href: "/#servicii", label: "Servicii" },

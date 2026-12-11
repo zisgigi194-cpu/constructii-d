@@ -59,23 +59,23 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       aria-modal="true"
       aria-label="Meniu"
       inert={!open}
-      className="fixed inset-0 z-[60] bg-asphalt text-paper flex flex-col [clip-path:inset(0_0_100%_0)] lg:hidden"
+      className="fixed inset-0 z-[60] flex flex-col bg-paper text-asphalt [clip-path:inset(0_0_100%_0)] lg:hidden"
     >
       <div className="container-x flex h-[var(--header-h)] shrink-0 items-center justify-between">
-        <Link href="/" onClick={onClose} className="flex min-h-11 items-center" aria-label={`${site.name}, acasă`}>
+        <Link href="/" onClick={onClose} className="flex min-h-11 min-w-0 items-center" aria-label={`${site.name}, acasă`}>
           <Logo />
         </Link>
-        <button ref={closeRef} type="button" onClick={onClose} className="flex min-h-11 items-center gap-2 text-sm font-semibold uppercase">
-          Închide <Close className="size-5 text-signal" />
+        <button ref={closeRef} type="button" onClick={onClose} className="flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold uppercase">
+          Închide <Close className="size-5" />
         </button>
       </div>
 
       <nav aria-label="Meniu mobil" className="container-x flex flex-1 flex-col justify-center overflow-y-auto py-4">
-        <ul className="border-t border-line">
+        <ul className="border-t border-asphalt/15">
           {nav.map((item, i) => (
-            <li key={item.href} data-menu-item className="border-b border-line">
+            <li key={item.href} data-menu-item className="border-b border-asphalt/15">
               <Link href={item.href} onClick={onClose} className="flex items-baseline gap-4 py-4">
-                <span className="type-label w-6 text-signal">{pad2(i + 1)}</span>
+                <span className="type-label w-6 text-steel">{pad2(i + 1)}</span>
                 <span className="text-[clamp(2.25rem,11vw,3.5rem)] leading-[0.95] font-bold uppercase tracking-[-0.02em]">
                   {item.label}
                 </span>
@@ -88,7 +88,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       <div className="container-x grid shrink-0 gap-3 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <div data-menu-item>
           <a href={site.phone.href} className="flex items-center gap-3 py-2 text-lg font-semibold">
-            <Phone className="size-5 text-signal" /> <span className="tabular">{site.phone.label}</span>
+            <Phone className="size-5" /> <span className="tabular">{site.phone.label}</span>
           </a>
         </div>
         <div data-menu-item onClick={onClose}>

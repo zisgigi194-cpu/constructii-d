@@ -9,6 +9,8 @@ type Props = {
   children: ReactNode;
   variant?: Variant;
   size?: "md" | "sm";
+  /** Full-width bar with the arrow inline after the label. */
+  band?: boolean;
   icon?: ReactNode;
   className?: string;
   external?: boolean;
@@ -17,8 +19,8 @@ type Props = {
 const variantClass: Record<Variant, string> = { signal: "", ghost: "btn-ghost" };
 
 /** Square button with an arrow block. Hover: fill slides in from the left, arrow nudges forward. */
-export function Btn({ href, children, variant = "signal", size = "md", icon, className, external }: Props) {
-  const cls = cn("btn", variantClass[variant], size === "sm" && "btn-sm", className);
+export function Btn({ href, children, variant = "signal", size = "md", band, icon, className, external }: Props) {
+  const cls = cn("btn", variantClass[variant], size === "sm" && "btn-sm", band && "btn-band", className);
   const inner = (
     <>
       <span className="btn-label">{children}</span>
