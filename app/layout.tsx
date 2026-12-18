@@ -39,7 +39,6 @@ export const metadata: Metadata = {
     images: [{ url: "/images/og/og-default.jpg", width: 1200, height: 630, alt: "Structură de beton armat în execuție" }],
   },
   twitter: { card: "summary_large_image", images: ["/images/og/og-default.jpg"] },
-  verification: { google: "PB1xW3qqAqtxotBy30bpMrA-m_Q2530POVG3qJjpM0w" },
 };
 
 export const viewport: Viewport = {
